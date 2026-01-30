@@ -1,0 +1,15 @@
+{% if settings.encrypted_desktop_menu != blank %}
+  <nav class="encrypted-desktop-nav" aria-label="Main navigation">
+    <ul class="encrypted-desktop-nav__list" role="list">
+      {% for link in settings.encrypted_desktop_menu.links %}
+        <li class="encrypted-desktop-nav__item">
+          <a class="encrypted-desktop-nav__link"
+             href="{{ link.url }}"
+             {% if link.current %}aria-current="page"{% endif %}>
+            {{ link.title }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
